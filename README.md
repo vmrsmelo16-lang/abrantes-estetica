@@ -13,13 +13,22 @@ Esta versão foi reconstruída a partir da especificação recuperada, porque os
 5. Execute **sql/03-verificacoes.sql**. Todas as linhas devem mostrar `ok`.
 6. Abra **js/config.js** e preencha a URL do projeto e a chave **publishable** (`sb_publishable_...`). **Nunca use secret, service_role, senha do banco ou token administrativo.**
 7. No mesmo arquivo, preencha WhatsApp (país + DDD + número, por exemplo `5531999999999`), endereço e, se quiser, Instagram. Enquanto estiverem vazios, o site diz que o endereço virá em breve e não mostra contato inventado.
-8. Publique `*.html`, `css/`, `js/`, `assets/`, `sw.js` e `portal.webmanifest` em uma hospedagem estática com HTTPS (GitHub Pages, Netlify, Cloudflare Pages). As pastas `sql/` e `supabase/` e os guias não precisam ir junto.
+8. Publique `*.html`, `css/`, `js/`, `assets/`, `sw.js`, `site.webmanifest` e `portal.webmanifest` em uma hospedagem estática com HTTPS (GitHub Pages, Netlify, Cloudflare Pages). As pastas `sql/` e `supabase/` e os guias não precisam ir junto.
 9. Instale os avisos no celular da gestora (próxima seção).
 10. Siga o **TESTES.md** antes de divulgar o link.
 
 Para ver no computador antes de publicar: dentro da pasta, rode `python -m http.server 8000` e abra `http://localhost:8000`. Abrir por duplo clique não funciona, porque os módulos JavaScript precisam de HTTP.
 
 Sem as chaves, o site mostra o visual e os procedimentos iniciais e avisa que o agendamento ainda não está disponível. Nada é salvo de mentira.
+
+## Aplicativos na tela do celular
+
+O site e o portal podem ser instalados sem loja de aplicativos, cada um com seu ícone:
+
+- **Abrantes** (cliente): flor de lótus do logo sobre cetim rosa. O botão "Colocar no meu celular" fica no site.
+- **Gestora** (portal): flor de lótus sobre fundo vinho.
+
+Os ícones são `assets/icone-cliente-*.png` e `assets/icone-gestora-*.png`. No iPhone, um ícone já instalado não muda sozinho: é preciso remover e adicionar de novo. No portal, isso exige ativar os avisos outra vez.
 
 ## Avisos no celular
 
@@ -50,7 +59,8 @@ abrantes-estetica/
 ├── lista-espera.html      Pedidos de vaga
 ├── avaliacoes.html        Aprovação e ocultação de avaliações
 ├── sw.js                  Recebe os avisos com o portal fechado
-├── portal.webmanifest     Permite instalar o portal na tela do celular
+├── site.webmanifest       Instala o site da cliente na tela do celular
+├── portal.webmanifest     Instala o portal da gestora na tela do celular
 ├── css/                   base.css, admin.css e um arquivo por página
 ├── js/
 │   ├── config.js          Único lugar das configurações públicas
@@ -58,6 +68,7 @@ abrantes-estetica/
 │   ├── auth.js            Verificação da gestora em cada página
 │   ├── ui.js              Formatação, grade de horários e utilitários
 │   ├── avisos.js          Ativar, testar e desativar avisos
+│   ├── instalar.js        Botão que coloca o site na tela do celular
 │   ├── admin-common.js    Tabela de atendimentos e paginação
 │   └── ...                Um arquivo por página
 ├── assets/                Ícone, fontes (licença OFL) e fotos otimizadas

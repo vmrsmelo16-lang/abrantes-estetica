@@ -6,7 +6,7 @@ self.addEventListener('push', (evento) => {
   evento.waitUntil((async () => {
     await self.registration.showNotification(a.titulo || 'Abrantes Estética', {
       body: a.corpo || 'Abra a agenda para ver.',
-      icon: 'assets/icone-192.png',
+      icon: 'assets/icone-gestora-192.png',
       badge: 'assets/icone-aviso.png',
       tag: a.tag,
       lang: 'pt-BR',

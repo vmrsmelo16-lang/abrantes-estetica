@@ -22,7 +22,7 @@ jobs:
       - name: Separar só o que vai para o site
         run: |
           mkdir site
-          cp -r *.html css js assets sw.js portal.webmanifest site/
+          cp -r *.html css js assets sw.js *.webmanifest site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

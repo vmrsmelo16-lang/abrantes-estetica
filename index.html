@@ -10,6 +10,9 @@
 <meta name="description" content="Avaliação estética, limpeza de pele e massagem relaxante com hora marcada. Escolha o dia e o horário e reserve on-line.">
 <meta name="theme-color" content="#fdf5f6">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icone-cliente-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Abrantes">
 <link rel="preload" href="assets/fonts/belleza-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/index.css">
@@ -118,6 +121,15 @@
     <div id="lista-avaliacoes"><p class="vazio">As avaliações das clientes aparecem aqui depois dos atendimentos.</p></div>
   </section>
 
+  <section class="aplicativo" id="aplicativo" hidden>
+    <img src="assets/icone-cliente-192.png" width="112" height="112" loading="lazy" alt="">
+    <div>
+      <h2>Abrantes no seu celular</h2>
+      <p>Coloque o ícone na tela de início e agende em um toque. Não precisa de loja de aplicativos.</p>
+    </div>
+    <button type="button" class="botao" id="instalar">Colocar no meu celular</button>
+  </section>
+
   <section class="contato" id="contato">
     <img src="assets/img/logo-completo.webp" width="700" height="381" loading="lazy" alt="Abrantes Estética: beleza, bem-estar, autocuidado">
     <div>
@@ -178,6 +190,12 @@
     <p class="aviso erro" role="alert" hidden></p>
     <div class="acoes"><button class="botao">Enviar avaliação</button><button type="button" class="botao claro" data-fechar>Fechar</button></div>
   </form>
+</dialog>
+
+<dialog class="janela" id="janela-instalar" aria-labelledby="t-instalar">
+  <h2 id="t-instalar">Colocar no meu celular</h2>
+  <ol class="passos-instalar" id="passos-instalar"></ol>
+  <div class="acoes"><button type="button" class="botao claro" data-fechar>Fechar</button></div>
 </dialog>
 
 <dialog class="janela" id="janela-privacidade" aria-labelledby="t-privacidade">

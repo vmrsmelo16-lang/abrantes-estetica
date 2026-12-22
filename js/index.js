@@ -6,6 +6,7 @@ import {
   dataLonga, dataCurta, mesAno, diaSemana, diaMes, mesCurto, reais, telefone, mascaraTelefone,
   linkWhatsapp, estrelas, avisar, ocupar, recado, prepararJanelas, copiar,
 } from './ui.js';
+import { prepararInstalacao, instalado } from './instalar.js';
 
 // Mostrados enquanto o banco não estiver configurado.
 const INICIAIS = [
@@ -183,7 +184,13 @@ function mostrarComprovante(r) {
   caixa.focus({ preventScroll: true });
   $('#agendar').scrollIntoView();
 
-  $('[data-baixar]', caixa).onclick = () => {
+  $('[data-baixar]', caixa).onclick = async () => {
+    // No aplicativo instalado não há pasta de downloads: abre "Compartilhar" para salvar ou enviar.
+    const arquivo = new File([textoComprovante(r)], `reserva-abrantes-estetica-${r.data}.txt`, { type: 'text/plain' });
+    if (instalado && navigator.canShare?.({ files: [arquivo] })) {
+      try { await navigator.share({ files: [arquivo] }); } catch (e) { if (e.name !== 'AbortError') recado('Não foi possível compartilhar. Use Copiar.'); }
+      return;
+    }
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob(['\ufeff' + textoComprovante(r)], { type: 'text/plain;charset=utf-8' }));
     link.download = `reserva-abrantes-estetica-${r.data}.txt`;
@@ -336,6 +343,7 @@ for (const campo of ['#data', '#e-data']) { $(campo).min = hoje; $(campo).max = 
 mascaraTelefone($('#whatsapp'));
 mascaraTelefone($('#e-whatsapp'));
 prepararJanelas();
+prepararInstalacao();
 $('#ano').textContent = hoje.slice(0, 4);
 mostrarContato();
 mostrarProcedimentos();

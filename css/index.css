@@ -127,6 +127,13 @@ main > .sobre { padding-inline: 0; }
 .notas input:checked ~ label, .notas label:hover, .notas label:hover ~ label { color: var(--framboesa); }
 .notas input:focus-visible + label { outline: 3px solid var(--framboesa); border-radius: 6px; }
 
+/* Instalar no celular */
+.aplicativo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px clamp(20px, 4vw, 48px); align-items: center; padding-block: clamp(36px, 5vw, 64px); border-top: 1px solid var(--ouro); }
+.aplicativo img { border-radius: 25px; box-shadow: 0 8px 22px #5a173033; }
+.aplicativo h2 { font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.5rem); margin-bottom: 8px; }
+.aplicativo p { max-width: 34rem; }
+.passos-instalar { margin: 16px 0 24px; padding-left: 1.3em; display: grid; gap: 10px; font-size: 1.25rem; }
+
 /* Contato e rodapé */
 .contato { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 7vw, 120px); align-items: center; padding-block: clamp(56px, 7vw, 96px); background: var(--cetim); }
 .contato h2 { margin-bottom: 18px; }
@@ -163,6 +170,9 @@ main > .sobre { padding-inline: 0; }
   .contato img { width: min(100%, 340px); }
 }
 @media (max-width: 600px) {
+  .aplicativo { grid-template-columns: 84px minmax(0, 1fr); align-items: start; }
+  .aplicativo img { width: 84px; border-radius: 19px; }
+  .aplicativo .botao { grid-column: 1 / -1; width: 100%; }
   .dupla, .comprovante dl { grid-template-columns: 1fr; }
   .semana { grid-template-columns: 30px 1fr 30px; gap: 2px; margin-inline: -10px; }
   .dias { gap: 1px; }
