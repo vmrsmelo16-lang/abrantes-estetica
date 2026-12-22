@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Abrantes Estética | Beleza, bem-estar e autocuidado</title>
+<meta name="description" content="Avaliação estética, limpeza de pele e massagem relaxante com hora marcada. Escolha o dia e o horário e reserve on-line.">
+<meta name="theme-color" content="#fdf5f6">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/belleza-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/index.css">
+<script type="module" src="js/index.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio"><img src="assets/img/logo.webp" width="400" height="203" alt="Abrantes Estética, início"></a>
+  <button class="elo menu" type="button" aria-expanded="false" aria-controls="navegacao">Menu</button>
+  <nav id="navegacao" aria-label="Principal">
+    <a href="#procedimentos">Procedimentos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#avaliacoes">Avaliações</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="botao curto" href="#agendar">Agendar horário</a>
+</header>
+
+<main id="conteudo">
+  <section class="capa" id="inicio">
+    <img class="capa-logo" src="assets/img/logo-completo.webp" width="700" height="381" alt="" fetchpriority="high">
+    <div class="capa-texto">
+      <h1>Sua beleza merece um cuidado especial</h1>
+      <p>Desacelere. Aqui, cada cuidado começa com atenção a você, respeitando sua beleza e o seu tempo.</p>
+      <div class="acoes">
+        <a class="botao" href="#agendar">Agendar atendimento</a>
+        <a class="elo" href="#procedimentos">Conheça os cuidados</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="procedimentos" id="procedimentos">
+    <h2>Procedimentos</h2>
+    <div id="lista-procedimentos"></div>
+  </section>
+
+  <section class="sobre" id="sobre">
+    <div class="sobre-texto">
+      <h2>O cuidado começa na escuta</h2>
+      <p>Na Abrantes Estética, acreditamos em um atendimento próximo e individualizado. Cada encontro é um espaço para conhecer suas necessidades e escolher os cuidados que fazem sentido para você.</p>
+      <p>Agende uma avaliação para conversar com a profissional e conhecer as possibilidades para sua rotina.</p>
+      <div class="sobre-pe">
+        <p class="frase">Respeitar sua individualidade é o primeiro passo de cada cuidado.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="agendar" id="agendar">
+    <div class="agendar-cabeca">
+      <h2>Reserve seu horário</h2>
+      <p>Horários de Brasília, com até 180 dias de antecedência. A confirmação aparece na hora.</p>
+      <p class="ja-reservou">Já tem uma reserva? <button type="button" class="elo" data-abrir="janela-cancelar">Cancelar reserva</button></p>
+    </div>
+
+    <p id="aviso-agenda" class="aviso neutro" role="status" hidden></p>
+
+    <form id="form-agendar" class="folha" novalidate>
+      <fieldset class="passo">
+        <legend>Qual cuidado?</legend>
+        <div class="escolhas" id="escolha-procedimento"></div>
+      </fieldset>
+
+      <fieldset class="passo">
+        <legend>Que dia?</legend>
+        <div class="semana">
+          <button type="button" class="seta" id="semana-antes" aria-label="Dias anteriores">‹</button>
+          <div class="dias" id="dias"></div>
+          <button type="button" class="seta" id="semana-depois" aria-label="Próximos dias">›</button>
+        </div>
+        <label class="ir-data">Ir para outra data <input type="date" id="data"></label>
+      </fieldset>
+
+      <fieldset class="passo">
+        <legend>Que horas? <span id="data-escolhida"></span></legend>
+        <div class="fio" id="horarios" aria-live="polite"></div>
+        <p class="sem-vaga">Não achou o horário que queria? <button type="button" class="elo" data-abrir="janela-espera">Entrar na lista de espera</button></p>
+      </fieldset>
+
+      <fieldset class="passo">
+        <legend>Seus dados</legend>
+        <div class="dupla">
+          <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" maxlength="100" required></div>
+          <div class="campo"><label for="whatsapp">WhatsApp com DDD</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(31) 99999-9999" required></div>
+        </div>
+        <label class="marcar"><input type="checkbox" id="consentimento" required>
+          <span>Autorizo o uso do meu nome e WhatsApp para a reserva e o contato sobre o atendimento. <button type="button" class="elo miudo" data-abrir="janela-privacidade">Como usamos seus dados</button></span></label>
+      </fieldset>
+
+      <div class="fechar-reserva">
+        <p id="resumo" class="resumo"></p>
+        <p id="erro-agendar" class="aviso erro" role="alert" hidden></p>
+        <button class="botao" id="confirmar">Confirmar reserva</button>
+      </div>
+    </form>
+
+    <div id="comprovante" class="folha comprovante" tabindex="-1" hidden></div>
+  </section>
+
+  <section class="avaliacoes" id="avaliacoes">
+    <div class="avaliacoes-cabeca">
+      <h2>Quem se cuida, conta</h2>
+      <button type="button" class="botao claro" data-abrir="janela-avaliar">Avaliar meu atendimento</button>
+    </div>
+    <div id="lista-avaliacoes"><p class="vazio">As avaliações das clientes aparecem aqui depois dos atendimentos.</p></div>
+  </section>
+
+  <section class="contato" id="contato">
+    <img src="assets/img/logo-completo.webp" width="700" height="381" loading="lazy" alt="Abrantes Estética: beleza, bem-estar, autocuidado">
+    <div>
+      <h2>Contato</h2>
+      <div id="contato-dados"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>© <span id="ano">2026</span> Abrantes Estética.</p>
+  <p><button type="button" class="elo miudo" data-abrir="janela-privacidade">Privacidade</button> <a href="gestor.html">Portal do Gestor</a></p>
+</footer>
+
+<dialog class="janela" id="janela-espera" aria-labelledby="t-espera">
+  <h2 id="t-espera">Lista de espera</h2>
+  <p>Se surgir uma vaga no dia que você quer, a clínica chama no WhatsApp.</p>
+  <form id="form-espera" novalidate>
+    <div class="campo"><label for="e-procedimento">Procedimento</label><select id="e-procedimento" required></select></div>
+    <div class="campo"><label for="e-data">Data desejada</label><input type="date" id="e-data" required></div>
+    <div class="campo"><label for="e-preferencia">Preferência de horário (opcional)</label><input id="e-preferencia" maxlength="100" placeholder="Ex.: depois das 15h"></div>
+    <div class="campo"><label for="e-nome">Nome</label><input id="e-nome" autocomplete="name" maxlength="100" required></div>
+    <div class="campo"><label for="e-whatsapp">WhatsApp com DDD</label><input id="e-whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(31) 99999-9999" required></div>
+    <label class="marcar"><input type="checkbox" id="e-consentimento" required><span>Autorizo o contato pelo WhatsApp se surgir vaga.</span></label>
+    <p class="aviso erro" role="alert" hidden></p>
+    <div class="acoes"><button class="botao">Entrar na lista</button><button type="button" class="botao claro" data-fechar>Fechar</button></div>
+  </form>
+</dialog>
+
+<dialog class="janela" id="janela-cancelar" aria-labelledby="t-cancelar">
+  <h2 id="t-cancelar">Cancelar reserva</h2>
+  <p>O horário será liberado para outra cliente. Não dá para desfazer.</p>
+  <form id="form-cancelar" novalidate>
+    <div class="campo"><label for="c-id">Número da reserva</label><input id="c-id" autocomplete="off" autocapitalize="off" spellcheck="false" required></div>
+    <div class="campo"><label for="c-codigo">Código privado</label><input id="c-codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" required><small>Os dois estão no comprovante da reserva.</small></div>
+    <p class="aviso erro" role="alert" hidden></p>
+    <div class="acoes"><button class="botao">Cancelar reserva</button><button type="button" class="botao claro" data-fechar>Fechar</button></div>
+  </form>
+</dialog>
+
+<dialog class="janela" id="janela-avaliar" aria-labelledby="t-avaliar">
+  <h2 id="t-avaliar">Avaliar atendimento</h2>
+  <p>Depois do atendimento, use o número e o código do comprovante. A avaliação passa pela clínica antes de aparecer no site.</p>
+  <form id="form-avaliar" novalidate>
+    <fieldset><legend>Sua nota</legend>
+      <div class="notas">
+        <input type="radio" name="nota" id="n5" value="5"><label for="n5"><span class="so-leitor">5 estrelas</span></label>
+        <input type="radio" name="nota" id="n4" value="4"><label for="n4"><span class="so-leitor">4 estrelas</span></label>
+        <input type="radio" name="nota" id="n3" value="3"><label for="n3"><span class="so-leitor">3 estrelas</span></label>
+        <input type="radio" name="nota" id="n2" value="2"><label for="n2"><span class="so-leitor">2 estrelas</span></label>
+        <input type="radio" name="nota" id="n1" value="1"><label for="n1"><span class="so-leitor">1 estrela</span></label>
+      </div>
+    </fieldset>
+    <div class="campo"><label for="a-comentario">Como foi?</label><textarea id="a-comentario" maxlength="800" required></textarea></div>
+    <div class="campo"><label for="a-nome">Como você quer aparecer</label><input id="a-nome" maxlength="60" placeholder="Ex.: Ana P." required></div>
+    <div class="campo"><label for="a-id">Número da reserva</label><input id="a-id" autocomplete="off" autocapitalize="off" spellcheck="false" required></div>
+    <div class="campo"><label for="a-codigo">Código privado</label><input id="a-codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" required></div>
+    <p class="aviso erro" role="alert" hidden></p>
+    <div class="acoes"><button class="botao">Enviar avaliação</button><button type="button" class="botao claro" data-fechar>Fechar</button></div>
+  </form>
+</dialog>
+
+<dialog class="janela" id="janela-privacidade" aria-labelledby="t-privacidade">
+  <h2 id="t-privacidade">Como usamos seus dados</h2>
+  <div class="texto-corrido">
+    <p>Pedimos seu nome e WhatsApp para registrar a reserva ou o pedido na lista de espera e falar com você sobre o atendimento.</p>
+    <p>Só a clínica vê esses dados, no portal com senha. Eles ficam em um banco de dados protegido e não aparecem no site.</p>
+    <p>Se você avaliar um atendimento, o nome que escolher, a nota e o comentário podem ser publicados depois da aprovação da clínica.</p>
+    <p id="privacidade-contato">Para corrigir ou apagar seus dados, fale com a clínica.</p>
+  </div>
+  <div class="acoes"><button type="button" class="botao claro" data-fechar>Fechar</button></div>
+</dialog>
+</body>
+</html>

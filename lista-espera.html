@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Lista de espera | Portal do Gestor</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<link rel="manifest" href="portal.webmanifest">
+<meta name="theme-color" content="#fdf5f6">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/lista-espera.css">
+<script type="module" src="js/lista-espera.js"></script>
+</head>
+<body class="portal">
+<header class="barra">
+  <a class="marca" href="index.html"><img src="assets/img/logo.webp" width="400" height="203" alt="Abrantes Estética, ver o site"></a>
+  <nav aria-label="Portal">
+    <a href="painel.html">Agenda</a>
+    <a href="historico.html">Histórico</a>
+    <a href="clientes.html">Clientes</a>
+    <a href="lista-espera.html" aria-current="page">Espera</a>
+    <a href="avaliacoes.html">Avaliações</a>
+  </nav>
+  <p class="quem"><span id="gestora"></span> <button type="button" class="elo" id="sair">Sair</button></p>
+</header>
+<main id="conteudo" hidden>
+  <h1>Lista de espera</h1>
+  <p class="explica">Marcar como agendada não cria a reserva. Primeiro reserve o horário no site com os dados da cliente.</p>
+  <form id="filtros" class="filtros">
+    <div class="campo"><label for="situacao">Mostrar</label><select id="situacao">
+      <option value="ativas">Aguardando e contatadas</option><option value="aguardando">Só aguardando</option><option value="contatada">Só contatadas</option>
+      <option value="agendada">Agendadas</option><option value="encerrada">Encerradas</option><option value="">Todas</option></select></div>
+  </form>
+  <p id="erro" class="aviso erro" role="alert" hidden></p>
+  <p id="total" class="total" aria-live="polite"></p>
+  <ul id="lista" class="lista-espera"></ul>
+  <div id="paginas" class="paginas"></div>
+</main>
+</body>
+</html>

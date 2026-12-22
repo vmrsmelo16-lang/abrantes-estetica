@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Agenda | Portal do Gestor</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<link rel="manifest" href="portal.webmanifest">
+<meta name="theme-color" content="#fdf5f6">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/painel.css">
+<script type="module" src="js/painel.js"></script>
+</head>
+<body class="portal">
+<header class="barra">
+  <a class="marca" href="index.html"><img src="assets/img/logo.webp" width="400" height="203" alt="Abrantes Estética, ver o site"></a>
+  <nav aria-label="Portal">
+    <a href="painel.html" aria-current="page">Agenda</a>
+    <a href="historico.html">Histórico</a>
+    <a href="clientes.html">Clientes</a>
+    <a href="lista-espera.html">Espera</a>
+    <a href="avaliacoes.html">Avaliações</a>
+  </nav>
+  <p class="quem"><span id="gestora"></span> <button type="button" class="elo" id="sair">Sair</button></p>
+</header>
+<main id="conteudo" hidden>
+  <div class="titulo-linha">
+    <h1 id="titulo-dia">Agenda</h1>
+    <div class="trocar-dia">
+      <button type="button" class="botao claro curto" id="dia-antes" aria-label="Dia anterior">‹</button>
+      <button type="button" class="botao claro curto" id="dia-hoje">Hoje</button>
+      <button type="button" class="botao claro curto" id="dia-depois" aria-label="Próximo dia">›</button>
+      <label class="so-leitor" for="dia">Ir para a data</label><input type="date" id="dia">
+    </div>
+  </div>
+  <p id="resumo-dia" class="resumo-dia" aria-live="polite"></p>
+  <p id="erro" class="aviso erro" role="alert" hidden></p>
+  <ol id="agenda" class="agenda"></ol>
+  <section id="canceladas" class="canceladas" hidden></section>
+
+  <section class="secao-avisos">
+    <h2>Avisos no celular</h2>
+    <div id="avisos"></div>
+  </section>
+
+  <section class="valores">
+    <h2>Procedimentos e valores</h2>
+    <p>Deixe o valor vazio para mostrar “sob consulta”. O valor novo vale para as próximas reservas.</p>
+    <div id="valores"></div>
+  </section>
+</main>
+</body>
+</html>

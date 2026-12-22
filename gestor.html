@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Entrar | Portal do Gestor</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<link rel="manifest" href="portal.webmanifest">
+<meta name="theme-color" content="#fdf5f6">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/gestor.css">
+<script type="module" src="js/gestor.js"></script>
+</head>
+<body>
+<main class="entrada">
+  <a href="index.html"><img src="assets/img/logo-completo.webp" width="700" height="381" alt="Abrantes Estética, voltar ao site"></a>
+  <form id="form-entrar" novalidate>
+    <h1>Portal do Gestor</h1>
+    <div class="campo"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
+    <div class="campo"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required></div>
+    <p id="erro" class="aviso erro" role="alert" hidden></p>
+    <button class="botao">Entrar</button>
+  </form>
+  <a href="index.html">Voltar ao site</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Histórico | Portal do Gestor</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<link rel="manifest" href="portal.webmanifest">
+<meta name="theme-color" content="#fdf5f6">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/historico.css">
+<script type="module" src="js/historico.js"></script>
+</head>
+<body class="portal">
+<header class="barra">
+  <a class="marca" href="index.html"><img src="assets/img/logo.webp" width="400" height="203" alt="Abrantes Estética, ver o site"></a>
+  <nav aria-label="Portal">
+    <a href="painel.html">Agenda</a>
+    <a href="historico.html" aria-current="page">Histórico</a>
+    <a href="clientes.html">Clientes</a>
+    <a href="lista-espera.html">Espera</a>
+    <a href="avaliacoes.html">Avaliações</a>
+  </nav>
+  <p class="quem"><span id="gestora"></span> <button type="button" class="elo" id="sair">Sair</button></p>
+</header>
+<main id="conteudo" hidden>
+  <h1>Histórico</h1>
+  <form id="filtros" class="filtros">
+    <div class="campo"><label for="de">De</label><input type="date" id="de"></div>
+    <div class="campo"><label for="ate">Até</label><input type="date" id="ate"></div>
+    <div class="campo"><label for="situacao">Situação</label><select id="situacao">
+      <option value="">Todas</option><option value="confirmado">Confirmadas</option><option value="concluido">Concluídas</option>
+      <option value="ausente">Ausências</option><option value="cancelado">Canceladas</option></select></div>
+    <div class="acoes"><button class="botao curto">Filtrar</button><button type="reset" class="elo">Limpar filtros</button></div>
+  </form>
+  <p id="erro" class="aviso erro" role="alert" hidden></p>
+  <p id="total" class="total" aria-live="polite"></p>
+  <div id="lista"></div>
+  <div id="paginas" class="paginas"></div>
+</main>
+</body>
+</html>

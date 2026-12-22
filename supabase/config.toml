@@ -1,0 +1,3 @@
+# A função confere o número secreto do aviso no banco; por isso não exige login.
+[functions.avisar-gestora]
+verify_jwt = false

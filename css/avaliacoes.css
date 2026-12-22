@@ -1,0 +1,10 @@
+/* Moderação de avaliações */
+.abas { display: flex; gap: 4px; border-bottom: 1px solid var(--ouro); margin-bottom: 20px; }
+.abas button { padding: 12px 18px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; background: none; color: var(--vinho); font: 400 1.1875rem/1.2 var(--texto); cursor: pointer; }
+.abas button[aria-pressed=true] { border-color: var(--framboesa); color: var(--framboesa); font-weight: 700; }
+.lista-avaliacoes { list-style: none; margin: 0; padding: 0; }
+.avaliacao { display: grid; gap: 10px; padding: 22px 0; border-bottom: 1px solid var(--linha); }
+.avaliacao blockquote { margin: 0; font-size: 1.25rem; max-width: 46rem; white-space: pre-line; overflow-wrap: anywhere; }
+.avaliacao p { color: var(--tinta-suave); }
+.avaliacao p b { color: var(--vinho); }
+@media (max-width: 820px) { .abas button { padding-inline: 10px; } }

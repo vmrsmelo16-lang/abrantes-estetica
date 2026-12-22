@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Clientes | Portal do Gestor</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<link rel="manifest" href="portal.webmanifest">
+<meta name="theme-color" content="#fdf5f6">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/clientes.css">
+<script type="module" src="js/clientes.js"></script>
+</head>
+<body class="portal">
+<header class="barra">
+  <a class="marca" href="index.html"><img src="assets/img/logo.webp" width="400" height="203" alt="Abrantes Estética, ver o site"></a>
+  <nav aria-label="Portal">
+    <a href="painel.html">Agenda</a>
+    <a href="historico.html">Histórico</a>
+    <a href="clientes.html" aria-current="page">Clientes</a>
+    <a href="lista-espera.html">Espera</a>
+    <a href="avaliacoes.html">Avaliações</a>
+  </nav>
+  <p class="quem"><span id="gestora"></span> <button type="button" class="elo" id="sair">Sair</button></p>
+</header>
+<main id="conteudo" hidden>
+  <h1>Clientes</h1>
+  <form id="busca" class="filtros" role="search">
+    <div class="campo largo"><label for="termo">Nome ou WhatsApp</label><input type="search" id="termo" autocomplete="off"></div>
+    <div class="acoes"><button class="botao curto">Buscar</button></div>
+  </form>
+  <p id="erro" class="aviso erro" role="alert" hidden></p>
+  <div class="duas-partes">
+    <section aria-label="Lista de clientes">
+      <p id="total" class="total" aria-live="polite"></p>
+      <ul id="lista" class="lista-clientes"></ul>
+      <div id="paginas" class="paginas"></div>
+    </section>
+    <section id="ficha" class="ficha" aria-label="Ficha da cliente" tabindex="-1"><p class="vazio">Escolha uma cliente para ver a ficha.</p></section>
+  </div>
+</main>
+</body>
+</html>

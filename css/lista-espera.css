@@ -1,0 +1,7 @@
+/* Lista de espera */
+.lista-espera { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ouro); }
+.pedido { display: grid; grid-template-columns: minmax(0, 1fr) 190px auto; gap: 12px 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--linha); }
+.pedido h2 { font-size: 1.45rem; overflow-wrap: anywhere; }
+.pedido p { color: var(--tinta-suave); }
+.pedido p b { color: var(--tinta); }
+@media (max-width: 820px) { .pedido { grid-template-columns: 1fr auto; } .pedido > div:first-child { grid-column: 1 / -1; } .filtros .campo { flex: 1; } }

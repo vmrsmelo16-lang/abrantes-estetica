@@ -1,0 +1,7 @@
+/* Histórico */
+#lista { overflow-x: auto; }
+.tabela td:first-child { white-space: nowrap; }
+@media (max-width: 820px) {
+  .filtros .campo { flex: 1 1 140px; min-width: 0; }
+  .filtros .campo:nth-child(3) { flex-basis: 100%; }
+}
