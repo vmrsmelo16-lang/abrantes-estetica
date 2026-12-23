@@ -33,13 +33,14 @@ Os ícones são `assets/icone-cliente-*.png` e `assets/icone-gestora-*.png`. No 
 
 ## Avisos no celular
 
-A cada reserva feita no site, a gestora recebe uma notificação com o primeiro nome da cliente, o procedimento, o dia e a hora. Chega com o portal fechado. Tocar nela abre a agenda no dia da reserva; se a sessão tiver terminado, ela entra e cai no mesmo dia.
+A cada reserva feita no site, e quando a cliente desmarca, a gestora recebe uma notificação com o primeiro nome da cliente, o procedimento, o dia e a hora. Chega com o portal fechado. Tocar nela abre a agenda no dia da reserva; se a sessão tiver terminado, ela entra e cai no mesmo dia.
 
 **Instalar, uma vez:**
 
 1. No Supabase, em **Edge Functions**, crie a função `avisar-gestora` com o conteúdo de `supabase/functions/avisar-gestora/index.ts` e **desative "Verify JWT"**. A função confere um número secreto que só o banco conhece e que vale uma vez.
 2. Em **sql/04-avisos.sql**, troque `SEU-PROJETO` pelo código do projeto e execute o arquivo inteiro.
 3. Execute a conferência que está no final do mesmo arquivo.
+4. Execute **sql/06-aviso-cancelamento.sql**, que acrescenta o aviso de cancelamento.
 
 **Ativar em cada aparelho:** entre no portal, vá até "Avisos no celular", toque em **Ativar avisos neste aparelho**, permita e envie um aviso de teste.
 
@@ -77,6 +78,7 @@ abrantes-estetica/
 ├── sql/02-primeira-gestora.sql
 ├── sql/03-verificacoes.sql
 ├── sql/04-avisos.sql      Fila e permissões dos avisos
+├── sql/06-aviso-cancelamento.sql  Aviso quando a cliente desmarca
 ├── sql/05-expediente.sql  Dias e horários de atendimento, folgas e férias
 ├── supabase/functions/avisar-gestora/index.ts   Envia o aviso ao celular
 └── TESTES.md

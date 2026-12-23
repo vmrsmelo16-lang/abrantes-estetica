@@ -65,11 +65,11 @@ export async function mostrarAvisos() {
     return;
   }
   if (inscricao && situacao.ativo && Notification.permission === 'granted') {
-    dizer('Ativados neste aparelho. Você recebe um aviso a cada reserva feita no site, mesmo com o portal fechado.', [
+    dizer('Ativados neste aparelho. Você recebe um aviso quando uma cliente reserva ou desmarca pelo site, mesmo com o portal fechado.', [
       html`<button type="button" class="botao claro curto" data-aviso="testar">Enviar aviso de teste</button>`,
       html`<button type="button" class="elo" data-aviso="desativar">Desativar</button>`]);
   } else {
-    dizer('Receba um aviso neste aparelho quando uma cliente reservar pelo site. O primeiro nome dela aparece na tela bloqueada.',
+    dizer('Receba um aviso neste aparelho quando uma cliente reservar ou desmarcar pelo site. O primeiro nome dela aparece na tela bloqueada.',
       html`<button type="button" class="botao curto" data-aviso="ativar">Ativar avisos neste aparelho</button>`);
   }
 }

@@ -40,6 +40,8 @@ Use dados fictícios e apague-os no final. Faça os testes no celular e no compu
 
 - [ ] Ativar no celular da gestora e receber o aviso de teste com o portal fechado.
 - [ ] Reservar pelo site em outro aparelho: o aviso chega com nome, procedimento, dia e hora certos.
+- [ ] Cancelar pelo site com o número e o código: chega "Reserva cancelada".
+- [ ] Cancelar pelo portal: nenhum aviso chega.
 - [ ] Tocar no aviso abre a agenda no dia da reserva.
 - [ ] Com a agenda aberta no dia, a reserva nova aparece sem atualizar a página.
 - [ ] Desativar e reservar de novo: nenhum aviso chega.
