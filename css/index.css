@@ -80,12 +80,14 @@ main > .sobre { padding-inline: 0; }
 .dia:hover { background: var(--petala); border-color: var(--linha); }
 .dia[aria-pressed=true] { background: var(--framboesa); color: #fff; }
 .dia[aria-pressed=true] b { color: #fff; }
+.dia.sem-atendimento:not([aria-pressed=true]) { color: #a98892; }
+.dia.sem-atendimento:not([aria-pressed=true]) b { color: #a98892; text-decoration: line-through; text-decoration-thickness: 1px; }
 .ir-data { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 14px; color: var(--tinta-suave); }
 .ir-data input { width: auto; min-height: 44px; padding-block: 6px; }
 
 /* O fio do dia: cada horário é uma conta presa na linha rosé do logo */
-.fio { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); min-height: 92px; max-width: 760px; }
-.fio::before { content: ''; position: absolute; left: 10%; right: 10%; top: 26px; height: 2px; background: var(--ouro); }
+.fio { position: relative; display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); min-height: 92px; max-width: calc(152px * var(--n, 5)); }
+.fio::before { content: ''; position: absolute; left: calc(50% / var(--n, 5)); right: calc(50% / var(--n, 5)); top: 26px; height: 2px; background: var(--ouro); }
 .conta { position: relative; display: grid; justify-items: center; align-content: start; gap: 6px; padding: 10px 0 8px; border: 0; background: none; color: var(--vinho); font: 700 1.1875rem/1.2 var(--texto); font-variant-numeric: lining-nums; cursor: pointer; }
 .conta i { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 2px solid var(--ouro); transition: background .15s, transform .15s; }
 .conta small { font-weight: 400; font-size: 1rem; color: var(--tinta-suave); }
@@ -94,7 +96,7 @@ main > .sobre { padding-inline: 0; }
 .conta:disabled { cursor: not-allowed; color: var(--tinta-suave); font-weight: 400; }
 .conta:disabled i { width: 14px; height: 14px; margin: 10px 0; background: var(--ouro); }
 .fio.mensagem::before { display: none; }
-.fio.mensagem { display: block; min-height: 0; }
+.fio.mensagem { display: block; min-height: 0; max-width: 760px; }
 .sem-vaga { margin-top: 10px; color: var(--tinta-suave); }
 .elo.miudo { font-size: inherit; font-weight: 400; padding: 4px 0; }
 

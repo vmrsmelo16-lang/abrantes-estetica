@@ -7,5 +7,6 @@ export const CONFIG = {
 
   WHATSAPP: '',                   // país + DDD + número, só dígitos. ex.: 5531999999999
   ENDERECO: '',                   // ex.: Rua Tal, 100, sala 2, Bairro, Cidade/UF
+  HORARIO: 'De segunda a sexta, e aos sábados até as 13h, com hora marcada.',
   INSTAGRAM: '',                  // opcional, sem @. ex.: abrantesestetica
 };

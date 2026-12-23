@@ -29,6 +29,13 @@ Use dados fictícios e apague-os no final. Faça os testes no celular e no compu
 - [ ] O histórico filtra por data e situação.
 - [ ] Sair leva para a entrada; voltar no navegador não mostra a agenda.
 
+## Expediente e folgas
+
+- [ ] O domingo aparece riscado no site e não aceita reserva.
+- [ ] O sábado mostra só 09:00 e 10:30.
+- [ ] Fechar um horário na agenda faz ele sumir do site; abrir devolve.
+- [ ] Fechar um período aparece em "Folgas e férias", com a opção de voltar ao normal.
+
 ## Avisos no celular
 
 - [ ] Ativar no celular da gestora e receber o aviso de teste com o portal fechado.

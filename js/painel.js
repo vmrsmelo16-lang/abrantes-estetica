@@ -10,6 +10,8 @@ import {
 
 let dia = diaPedido() ?? agoraBrasilia().data;
 let reservas = [];
+let situacoes = {}; // horário -> livre, reservado ou fechado
+let excecoes = [];
 let consulta = 0;
 
 const ACOES = {
@@ -45,9 +47,12 @@ function mostrarAgenda() {
     : `${ativas.length} ${ativas.length === 1 ? 'reserva' : 'reservas'}${soma ? `, ${reais(soma)} no dia` : ''}`;
   pintar($('#agenda'), HORARIOS.map((h) => {
     const doHorario = ativas.filter((r) => hora(r.horario) === h);
-    return html`<li class="vaga ${doHorario.length ? 'cheia' : ''}"><time datetime="${dia}T${h}">${h}</time><i aria-hidden="true"></i>
-      ${doHorario.length ? html`<div>${doHorario.map(cartao)}</div>` : html`<p>${jaPassou(dia, h) ? 'Sem atendimento' : 'Livre'}</p>`}</li>`;
+    return html`<li class="vaga ${doHorario.length ? 'cheia' : situacoes[h] === 'fechado' ? 'fechada' : ''}"><time datetime="${dia}T${h}">${h}</time><i aria-hidden="true"></i>
+      ${doHorario.length ? html`<div>${doHorario.map(cartao)}</div>` : jaPassou(dia, h) ? html`<p>Sem atendimento</p>`
+        : situacoes[h] === 'fechado' ? html`<p>Fechado <button type="button" class="elo" data-agenda="abrir" data-hora="${h}" aria-label="Abrir ${h}">Abrir</button></p>`
+        : html`<p>Livre <button type="button" class="elo" data-agenda="fechar" data-hora="${h}" aria-label="Fechar ${h}">Fechar</button></p>`}</li>`;
   }));
+  mostrarAcaoDia();
   $('#canceladas').hidden = !canceladas.length;
   pintar($('#canceladas'), html`<h2>Canceladas neste dia</h2><ul>${canceladas.map((r) =>
     html`<li>${hora(r.horario)}, ${r.nome_reserva}, ${r.procedimento_nome} (${quemCancelou(r)})</li>`)}</ul>`);
@@ -58,9 +63,11 @@ async function carregarDia(novoDia = dia) {
   dia = novoDia;
   avisar($('#erro'), '');
   try {
-    const lista = await ler(`agendamentos?select=id,nome_reserva,procedimento_nome,duracao_min,preco,data,horario,status,cancelado_por,clientes(whatsapp,observacoes)&data=eq.${dia}&order=horario,criado_em`);
+    const [lista, horarios] = await Promise.all([ler(`agendamentos?select=id,nome_reserva,procedimento_nome,duracao_min,preco,data,horario,status,cancelado_por,clientes(whatsapp,observacoes)&data=eq.${dia}&order=horario,criado_em`),
+      rpcGestora('horarios_do_dia', { p_data: dia })]);
     if (minha !== consulta) return;
     reservas = lista;
+    situacoes = Object.fromEntries(horarios.map((x) => [x.horario, x.situacao]));
     mostrarAgenda();
   } catch (e) { if (minha === consulta) tratarErro(e); }
 }
@@ -68,8 +75,9 @@ async function carregarDia(novoDia = dia) {
 $('#agenda').addEventListener('click', async (evento) => {
   const botao = evento.target.closest('button');
   if (!botao) return;
-  const { mudar, id, codigo } = botao.dataset;
+  const { mudar, id, codigo, agenda, hora: horario } = botao.dataset;
   try {
+    if (agenda) await ocupar(botao, 'Salvando…', () => definirAgenda(dia, dia, [horario], agenda));
     if (mudar) {
       const a = ACOES[mudar];
       if (a.titulo && !await confirmar({ titulo: a.titulo, texto: a.texto, acao: a.botao === 'Cancelar' ? 'Cancelar reserva' : a.botao })) return;
@@ -91,6 +99,69 @@ $('#dia-antes').addEventListener('click', () => carregarDia(somarDias(dia, -1)))
 $('#dia-depois').addEventListener('click', () => carregarDia(somarDias(dia, 1)));
 $('#dia-hoje').addEventListener('click', () => carregarDia(agoraBrasilia().data));
 $('#dia').addEventListener('change', (e) => { if (dataValida(e.target.value)) carregarDia(e.target.value); });
+
+/* ---------- expediente, folgas e férias ---------- */
+
+function mostrarAcaoDia() {
+  const futuro = HORARIOS.some((h) => !jaPassou(dia, h));
+  const mudou = excecoes.some((x) => x.data === dia);
+  const algumAberto = HORARIOS.some((h) => situacoes[h] !== 'fechado' && !jaPassou(dia, h));
+  pintar($('#acao-dia'), !futuro ? '' : [
+    algumAberto && html`<button type="button" class="botao claro curto" data-dia-todo="fechar">Fechar este dia</button>`,
+    mudou && html`<button type="button" class="botao claro curto" data-dia-todo="normal">Voltar ao horário normal</button>`]);
+}
+
+async function definirAgenda(de, ate, horarios, acao) {
+  const { reservas: n } = await rpcGestora('gestora_definir_agenda', { p_de: de, p_ate: ate, p_horarios: horarios, p_acao: acao });
+  await carregarExcecoes();
+  await carregarDia();
+  recado(acao === 'fechar'
+    ? (n ? `Fechado. ${n === 1 ? 'Uma reserva já feita continua valendo' : `${n} reservas já feitas continuam valendo`}.` : 'Fechado no site.')
+    : 'Aberto no site.');
+}
+
+// Junta dias seguidos com a mesma mudança: "de 10 a 25 de janeiro".
+function agrupar(lista) {
+  const grupos = [];
+  for (const x of lista) {
+    const marca = x.dia_fechado ? 'dia' : `${x.fechados}|${x.abertos}`;
+    const g = grupos.at(-1);
+    // "emenda" também junta por cima dos dias que já não abririam, como o domingo no meio das férias.
+    if (g && x.emenda && marca === 'dia' && g.marca === 'dia') g.ate = x.data;
+    else grupos.push({ ...x, de: x.data, ate: x.data, marca });
+  }
+  return grupos;
+}
+
+async function carregarExcecoes() {
+  excecoes = await rpcGestora('gestora_excecoes');
+  pintar($('#folgas'), agrupar(excecoes).map((g) => html`<li>
+    <span><b>${g.de === g.ate ? dataLonga(g.de) : `${dataCurta(g.de)} a ${dataCurta(g.ate)}`}</b>: ${g.dia_fechado ? 'fechado o dia todo'
+      : [g.fechados.length && `fechado às ${g.fechados.join(', ')}`, g.abertos.length && `aberto às ${g.abertos.join(', ')}`].filter(Boolean).join('; ')}</span>
+    <button type="button" class="elo" data-de="${g.de}" data-ate="${g.ate}">Voltar ao normal</button></li>`));
+}
+
+$('#acao-dia').addEventListener('click', async (evento) => {
+  const botao = evento.target.closest('button');
+  if (!botao) return;
+  try { await ocupar(botao, 'Salvando…', () => definirAgenda(dia, dia, null, botao.dataset.diaTodo)); } catch (e) { tratarErro(e); }
+});
+$('#folgas').addEventListener('click', async (evento) => {
+  const botao = evento.target.closest('button');
+  if (!botao) return;
+  try { await ocupar(botao, 'Salvando…', () => definirAgenda(botao.dataset.de, botao.dataset.ate, null, 'normal')); } catch (e) { tratarErro(e, $('#erro-folga')); }
+});
+$('#folga-de').addEventListener('change', (e) => { if (!$('#folga-ate').value || $('#folga-ate').value < e.target.value) $('#folga-ate').value = e.target.value; });
+$('#form-folga').addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  const de = $('#folga-de').value, ate = $('#folga-ate').value, erro = $('#erro-folga');
+  if (!dataValida(de) || !dataValida(ate) || ate < de) { avisar(erro, 'Escolha o primeiro e o último dia da folga.'); return; }
+  avisar(erro, '');
+  try {
+    await ocupar($('.botao', evento.target), 'Fechando…', () => definirAgenda(de, ate, null, 'fechar'));
+    evento.target.reset();
+  } catch (e) { tratarErro(e, erro); }
+});
 
 /* ---------- valores ---------- */
 
@@ -131,5 +202,6 @@ async function iniciarAvisos() {
 
 abrirPortal(() => {
   esquecerDiaPedido();
-  return Promise.all([carregarDia(), carregarValores(), iniciarAvisos()]);
+  $('#folga-de').min = $('#folga-ate').min = agoraBrasilia().data;
+  return Promise.all([carregarExcecoes().then(() => carregarDia()), carregarValores(), iniciarAvisos()]);
 });

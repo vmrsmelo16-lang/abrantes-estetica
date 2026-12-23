@@ -31,6 +31,18 @@
 .valor strong { display: block; color: var(--vinho); font-size: 1.1875rem; }
 .valor .marcar { gap: 10px; }
 
+.vaga > p { display: flex; flex-wrap: wrap; gap: 0 18px; align-items: center; }
+.vaga > p .elo { padding: 0; line-height: 48px; font-size: 1.0625rem; }
+.vaga.fechada > time { color: var(--tinta-suave); }
+.vaga.fechada > i { width: 14px; height: 14px; margin-top: 17px; background: var(--ouro); }
+.acao-dia:not(:empty) { margin: -14px 0 22px; }
+.secao-folgas { margin-top: 64px; padding-top: 36px; border-top: 1px solid var(--ouro); }
+.secao-folgas > p { margin: 8px 0 20px; color: var(--tinta-suave); max-width: 44rem; }
+.secao-folgas .filtros { margin-bottom: 8px; }
+.folgas { list-style: none; margin: 0; padding: 0; max-width: 44rem; }
+.folgas li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; align-items: center; padding: 6px 0; border-top: 1px solid var(--linha); }
+.folgas li:first-child { border-top: 0; }
+
 .secao-avisos { margin-top: 64px; padding-top: 36px; border-top: 1px solid var(--ouro); }
 #avisos { display: grid; gap: 14px; margin-top: 8px; max-width: 44rem; color: var(--tinta-suave); }
 #avisos ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }

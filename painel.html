@@ -39,9 +39,22 @@
     </div>
   </div>
   <p id="resumo-dia" class="resumo-dia" aria-live="polite"></p>
+  <div id="acao-dia" class="acoes acao-dia"></div>
   <p id="erro" class="aviso erro" role="alert" hidden></p>
   <ol id="agenda" class="agenda"></ol>
   <section id="canceladas" class="canceladas" hidden></section>
+
+  <section class="secao-folgas">
+    <h2>Folgas e férias</h2>
+    <p>Feche um dia ou um período inteiro. Para um horário só, use “Fechar” na agenda acima. O site para de oferecer na hora.</p>
+    <form id="form-folga" class="filtros" novalidate>
+      <div class="campo"><label for="folga-de">Do dia</label><input type="date" id="folga-de" required></div>
+      <div class="campo"><label for="folga-ate">Até o dia</label><input type="date" id="folga-ate" required></div>
+      <button class="botao curto">Fechar período</button>
+    </form>
+    <p class="aviso erro" id="erro-folga" role="alert" hidden></p>
+    <ul id="folgas" class="folgas"></ul>
+  </section>
 
   <section class="secao-avisos">
     <h2>Avisos no celular</h2>

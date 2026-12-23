@@ -11,6 +11,7 @@ Esta versão foi reconstruída a partir da especificação recuperada, porque os
 3. Em **Authentication → Users**, crie a conta da gestora com e-mail confirmado e senha forte. Nas configurações de Auth, desative novos cadastros.
 4. Copie o UID da conta, cole em **sql/02-primeira-gestora.sql** e execute.
 5. Execute **sql/03-verificacoes.sql**. Todas as linhas devem mostrar `ok`.
+   Execute também **sql/05-expediente.sql**, que define os dias e horários de atendimento.
 6. Abra **js/config.js** e preencha a URL do projeto e a chave **publishable** (`sb_publishable_...`). **Nunca use secret, service_role, senha do banco ou token administrativo.**
 7. No mesmo arquivo, preencha WhatsApp (país + DDD + número, por exemplo `5531999999999`), endereço e, se quiser, Instagram. Enquanto estiverem vazios, o site diz que o endereço virá em breve e não mostra contato inventado.
 8. Publique `*.html`, `css/`, `js/`, `assets/`, `sw.js`, `site.webmanifest` e `portal.webmanifest` em uma hospedagem estática com HTTPS (GitHub Pages, Netlify, Cloudflare Pages). As pastas `sql/` e `supabase/` e os guias não precisam ir junto.
@@ -76,6 +77,7 @@ abrantes-estetica/
 ├── sql/02-primeira-gestora.sql
 ├── sql/03-verificacoes.sql
 ├── sql/04-avisos.sql      Fila e permissões dos avisos
+├── sql/05-expediente.sql  Dias e horários de atendimento, folgas e férias
 ├── supabase/functions/avisar-gestora/index.ts   Envia o aviso ao celular
 └── TESTES.md
 ```
@@ -83,7 +85,8 @@ abrantes-estetica/
 ## Como funciona
 
 - **Agendamento:** nome, WhatsApp, procedimento, data e horário, de hoje até 180 dias, no horário de Brasília. Grade fixa: 09:00, 10:30, 13:00, 15:30 e 17:00.
-- **Todos os dias da semana estão abertos, inclusive domingos e feriados.** Não há tela para bloquear datas nesta versão.
+- **Expediente:** segunda a sexta com a grade inteira, sábado com entradas às 09:00 e 10:30 (até as 13h) e domingo fechado. A semana normal fica na tabela `private.expediente`.
+- **Folgas, férias e feriados:** a gestora fecha ou abre horários, dias e períodos em Agenda. Reservas já feitas continuam valendo. O dia 25/12/2026 e o 01/01/2027 já saem fechados.
 - **Confirmação:** imediata, com número da reserva e código privado. O comprovante pode ser baixado ou copiado. A gestora recebe um aviso no celular. Não há pagamento nem envio automático de WhatsApp, e-mail ou SMS para a cliente.
 - **Conflito:** o banco impede duas reservas confirmadas na mesma vaga, mesmo com cliques simultâneos.
 - **Cancelamento:** a cliente usa número e código, até o início do horário. A gestora cancela pelo painel. A vaga é liberada e o registro continua no histórico. Reserva encerrada não é reativada.

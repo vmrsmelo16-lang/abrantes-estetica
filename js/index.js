@@ -18,12 +18,12 @@ const FOTOS = {}; // as fotos entram depois da autorização da profissional
 
 const hoje = agoraBrasilia().data;
 const limite = somarDias(hoje, DIAS_NO_FUTURO);
-// Depois do último horário do dia, o site já abre em amanhã.
-const primeiroDia = HORARIOS.every((h) => jaPassou(hoje, h)) ? somarDias(hoje, 1) : hoje;
-const escolha = { procedimento: null, data: primeiroDia, horario: null };
+const escolha = { procedimento: null, data: hoje, horario: null };
 let procedimentos = INICIAIS;
 let inicioSemana = hoje;
+let tocouNoDia = false;
 let consulta = 0; // descarta respostas de uma data que já não está na tela
+const semAtendimento = new Map(); // data -> true quando a clínica não atende
 
 /* ---------- procedimentos ---------- */
 
@@ -58,11 +58,25 @@ function escolherProcedimento(i) {
 
 function mostrarSemana() {
   const dias = Array.from({ length: 7 }, (_, i) => somarDias(inicioSemana, i)).filter((d) => d <= limite);
-  pintar($('#dias'), dias.map((d) => html`<button type="button" class="dia" data-dia="${d}" aria-pressed="${d === escolha.data}" aria-label="${dataLonga(d)}">
+  pintar($('#dias'), dias.map((d) => html`<button type="button" class="dia ${semAtendimento.get(d) ? 'sem-atendimento' : ''}" data-dia="${d}" aria-pressed="${d === escolha.data}"
+    aria-label="${dataLonga(d)}${semAtendimento.get(d) ? ', sem atendimento' : ''}">
     <span>${d === hoje ? 'hoje' : diaSemana(d)}</span><b>${diaMes(d)}</b><span>${mesCurto(d)}</span></button>`));
   $('#semana-antes').disabled = inicioSemana <= hoje;
   $('#semana-depois').disabled = somarDias(inicioSemana, 7) > limite;
   $('#data').value = escolha.data;
+  if (configurado && dias.some((d) => !semAtendimento.has(d))) marcarFechados(dias);
+}
+
+async function marcarFechados(dias) {
+  try {
+    const fechados = new Set((await rpcPublica('dias_sem_atendimento', { p_de: dias[0], p_ate: dias.at(-1) })).map((x) => x.data));
+    dias.forEach((d) => semAtendimento.set(d, fechados.has(d)));
+    for (const b of $$('.dia')) {
+      if (!semAtendimento.get(b.dataset.dia)) continue;
+      b.classList.add('sem-atendimento');
+      b.setAttribute('aria-label', `${dataLonga(b.dataset.dia)}, sem atendimento`);
+    }
+  } catch { /* o calendário continua; o horário é conferido ao escolher o dia */ }
 }
 
 function escolherData(data) {
@@ -84,11 +98,11 @@ async function mostrarHorarios() {
   const fio = $('#horarios');
   const minha = ++consulta;
   $('#data-escolhida').textContent = dataLonga(escolha.data);
-  let ocupados = [];
+  let situacoes = Object.fromEntries(HORARIOS.map((h) => [h, 'livre']));
   if (configurado) {
     fio.setAttribute('aria-busy', 'true');
     try {
-      ocupados = (await rpcPublica('horarios_ocupados', { p_data: escolha.data })).map((x) => x.horario);
+      situacoes = Object.fromEntries((await rpcPublica('horarios_do_dia', { p_data: escolha.data })).map((x) => [x.horario, x.situacao]));
     } catch (e) {
       if (minha !== consulta) return;
       fio.className = 'fio mensagem';
@@ -99,14 +113,19 @@ async function mostrarHorarios() {
     }
     if (minha !== consulta) return;
   }
-  const estado = (h) => ocupados.includes(h) ? 'reservado' : jaPassou(escolha.data, h) ? 'já passou' : '';
-  if (escolha.horario && estado(escolha.horario)) escolha.horario = null;
-  if (HORARIOS.every((h) => estado(h))) {
+  const doDia = HORARIOS.filter((h) => situacoes[h] !== 'fechado'); // fora do expediente nem aparece
+  const estado = (h) => situacoes[h] === 'reservado' ? 'reservado' : jaPassou(escolha.data, h) ? 'já passou' : '';
+  if (escolha.horario && (!doDia.includes(escolha.horario) || estado(escolha.horario))) escolha.horario = null;
+  if (!doDia.length) {
+    fio.className = 'fio mensagem';
+    pintar(fio, html`<p class="aviso neutro">A clínica não atende neste dia. Escolha outra data.</p>`);
+  } else if (doDia.every((h) => estado(h))) {
     fio.className = 'fio mensagem';
     pintar(fio, html`<p class="aviso neutro">Não há mais horários neste dia. Escolha outra data ou entre na lista de espera.</p>`);
   } else {
     fio.className = 'fio';
-    pintar(fio, HORARIOS.map((h) => html`<button type="button" class="conta" data-horario="${h}" aria-pressed="${h === escolha.horario}" ${estado(h) || !configurado ? html`disabled` : ''}>
+    fio.style.setProperty('--n', doDia.length);
+    pintar(fio, doDia.map((h) => html`<button type="button" class="conta" data-horario="${h}" aria-pressed="${h === escolha.horario}" ${estado(h) || !configurado ? html`disabled` : ''}>
       <i aria-hidden="true"></i>${h}<small>${estado(h) || (configurado ? 'livre' : '')}</small></button>`));
   }
   mostrarResumo();
@@ -146,7 +165,7 @@ async function reservar(evento) {
       mostrarComprovante(r);
     } catch (e) {
       avisar(erro, e.message);
-      if (['HORARIO_OCUPADO', 'HORARIO_PASSOU'].includes(e.motivo)) { escolha.horario = null; mostrarHorarios(); }
+      if (['HORARIO_OCUPADO', 'HORARIO_PASSOU', 'HORARIO_FECHADO'].includes(e.motivo)) { escolha.horario = null; mostrarHorarios(); }
     }
   });
 }
@@ -302,7 +321,7 @@ function mostrarContato() {
   const insta = CONFIG.INSTAGRAM.replace(/^@/, '').trim();
   pintar($('#contato-dados'), [
     CONFIG.ENDERECO ? html`<p>${CONFIG.ENDERECO}</p>` : html`<p>O endereço da clínica será publicado aqui em breve.</p>`,
-    html`<p>Atendimento presencial, com hora marcada.</p>`,
+    html`<p>${CONFIG.HORARIO || 'Atendimento presencial, com hora marcada.'}</p>`,
     zap && html`<a class="botao" href="${linkWhatsapp(zap, 'Olá! Vim pelo site da Abrantes Estética.')}" target="_blank" rel="noopener">WhatsApp ${telefone(zap)}</a>`,
     insta && html`<a href="https://www.instagram.com/${insta}/" target="_blank" rel="noopener">Instagram @${insta}</a>`,
   ]);
@@ -316,7 +335,7 @@ document.addEventListener('click', (e) => {
   if (!alvo) return;
   const d = alvo.dataset;
   if ('escolher' in d) escolherProcedimento(d.escolher);
-  if (d.dia) { escolherData(d.dia); $(`[data-dia="${d.dia}"]`)?.focus(); }
+  if (d.dia) { tocouNoDia = true; escolherData(d.dia); $(`[data-dia="${d.dia}"]`)?.focus(); }
   if (d.horario) {
     escolha.horario = d.horario;
     $$('.conta').forEach((c) => c.setAttribute('aria-pressed', c === alvo));
@@ -326,7 +345,7 @@ document.addEventListener('click', (e) => {
   if ('recarregar' in d) mostrarHorarios();
 });
 $('#escolha-procedimento').addEventListener('change', (e) => escolherProcedimento(e.target.value));
-$('#data').addEventListener('change', (e) => { if (e.target.value) escolherData(e.target.value); });
+$('#data').addEventListener('change', (e) => { if (e.target.value) { tocouNoDia = true; escolherData(e.target.value); } });
 $('#semana-antes').addEventListener('click', () => { const a = somarDias(inicioSemana, -7); inicioSemana = a < hoje ? hoje : a; mostrarSemana(); });
 $('#semana-depois').addEventListener('click', () => { inicioSemana = somarDias(inicioSemana, 7); mostrarSemana(); });
 $('#form-agendar').addEventListener('submit', reservar);
@@ -350,7 +369,10 @@ mostrarProcedimentos();
 mostrarSemana();
 
 if (configurado) {
-  mostrarHorarios();
+  // Abre no primeiro dia com horário livre, a não ser que a pessoa já tenha escolhido outro.
+  rpcPublica('proximo_dia_livre').catch(() => null).then((d) => {
+    if (escolha.data === hoje && !tocouNoDia && dataValida(d)) escolherData(d); else mostrarHorarios();
+  });
   mostrarAvaliacoes();
   try {
     procedimentos = await lerPublico('procedimentos?select=id,slug,nome,descricao,duracao_min,preco&ativo=is.true&order=ordem,nome');
